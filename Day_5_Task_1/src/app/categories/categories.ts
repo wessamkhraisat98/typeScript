@@ -7,12 +7,10 @@ import { Component, OnInit } from '@angular/core';
   styleUrl: './categories.css',
 })
 export class Categories implements OnInit {
-  isLoading: boolean = true;
   selectedCategory: string = 'All Products';
   categories: { name: string; description: string }[] = [];
 
   ngOnInit() {
-    setTimeout(() => {
       this.categories = [
         {
           name: 'All Products',
@@ -27,7 +25,5 @@ export class Categories implements OnInit {
           description: 'Headphones, smart watches, keyboards, and mice.',
         },
       ];
-      this.isLoading = false;
-    }, 1500);
   }
 }
