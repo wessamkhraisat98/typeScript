@@ -1,0 +1,28 @@
+<section class="section">
+  <h2>Product Details</h2>
+
+  @if (product) {
+    <div class="details-card">
+      <img [src]="product.image" [alt]="product.name" class="details-img" />
+      <div class="details-text">
+        <h3>{{ product.name }}</h3>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Price:</strong> {{ product.price }} JD</p>
+        <p><strong>Discount:</strong> {{ product.discount }}%</p>
+        <p>
+          <strong>Availability:</strong>
+          {{ product.isAvailable ? 'Available' : 'Out of Stock' }}
+        </p>
+
+        <a routerLink="/products" class="back-btn">Back to Products</a>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found-card">
+      <h3>Product Not Found</h3>
+      <p>The product with ID {{ productId }} does not exist.</p>
+      <a routerLink="/products" class="back-btn">Back to Products</a>
+    </div>
+  }
+</section>

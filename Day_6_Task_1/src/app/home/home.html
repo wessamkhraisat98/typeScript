@@ -1,0 +1,38 @@
+<section class="home-section">
+  <div class="overview-banner">
+    <span class="overview-title">ELECTROSHOP OVERVIEW</span>
+    <span class="overview-stats">
+      {{ totalProducts }} Total Products &nbsp;|&nbsp; {{ availableProducts }} Available Products
+    </span>
+  </div>
+
+  <div class="hero-card">
+    <img src="images/laptop.jpg" alt="ElectroShop Logo" class="store-logo" />
+    <h2>{{ storeName }}</h2>
+    <h3>{{ welcomeMessage }}</h3>
+    <p class="desc">{{ description }}</p>
+
+    <div class="nav-actions">
+      <a routerLink="/products" class="btn primary-btn">Browse Products</a>
+      <a routerLink="/categories" class="btn secondary-btn">View Categories</a>
+    </div>
+  </div>
+
+  <div class="featured-section">
+    <h3>Featured Products</h3>
+    <div class="featured-grid">
+      @for (product of featuredProducts; track product.id) {
+        <div class="featured-card">
+          <h4>{{ product.name }}</h4>
+          <p class="featured-price">{{ product.price }} JD</p>
+          <a [routerLink]="['/products', product.id]" class="details-link">View Details</a>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="promo-card">
+    <h3>Special Offers</h3>
+    <p>Get up to 20% discount on laptops, smart watches, and gaming accessories!</p>
+  </div>
+</section>

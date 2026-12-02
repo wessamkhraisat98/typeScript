@@ -1,0 +1,24 @@
+<section class="section">
+  <h2>Product Categories</h2>
+
+    <div class="categories-grid">
+      @for (category of categories; track category.name) {
+        <div class="category-card">
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="info-box">
+      @if (selectedCategory === 'All Products') {
+        <p>Displaying all products in ElectroShop.</p>
+      }
+      @if (selectedCategory === 'Electronics') {
+        <p>Displaying Electronics category products.</p>
+      }
+      @if (selectedCategory === 'Accessories') {
+        <p>Displaying Accessories category products.</p>
+      }
+    </div>
+</section>

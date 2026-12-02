@@ -1,0 +1,30 @@
+<section class="section">
+  <h2>Our Products</h2>
+  <div class="grid products-grid">
+    @for (product of products; track product.id) {
+      <div class="card">
+        <img [src]="product.image" [alt]="product.name" class="product-img" />
+        <h3>{{ product.name }}</h3>
+        <p class="category">{{ product.category }}</p>
+        <p class="price">{{ product.price }} JD</p>
+
+        @if (product.discount > 0) {
+          <p class="discount">Discount: {{ product.discount }}%</p>
+        }
+
+        @if (product.isAvailable) {
+          <p class="status available">Available</p>
+        } @else {
+          <p class="status unavailable">Out of Stock</p>
+        }
+
+        <div class="card-actions">
+          <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+          <button type="button" class="delete-btn" (click)="deleteProduct(product.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</section>
