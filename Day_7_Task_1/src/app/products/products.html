@@ -1,0 +1,44 @@
+<section class="section">
+  <h2>All Products</h2>
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <div
+        class="card"
+        [ngClass]="{
+          'available-card': product.isAvailable,
+          'unavailable-card': !product.isAvailable,
+          'discount-card': product.discount > 0
+        }"
+      >
+        <img [src]="product.image" [alt]="product.name" class="product-img" />
+
+        @if (product.discount > 0) {
+          <span
+            class="offer-badge"
+            [ngStyle]="{
+              'background-color': product.discount >= 20 ? '#dc2626' : '#f59e0b'
+            }"
+          >
+            Special Offer - {{ product.discount / 100 | percent }}
+          </span>
+        }
+
+        <h3>{{ product.name | uppercase }}</h3>
+        <p class="category">{{ product.category | titlecase }}</p>
+        <p class="desc">{{ product.description | slice: 0 : 50 }}...</p>
+
+        <p class="price">{{ product.price | currency: 'JOD' }}</p>
+        <p class="discount-line">Discount: {{ product.discount / 100 | percent }}</p>
+        <p class="final-price">Final: {{ getFinalPrice(product) | number: '1.2-2' }} JOD</p>
+
+        @if (product.isAvailable) {
+          <p class="status available">Available</p>
+        } @else {
+          <p class="status unavailable">Out of Stock</p>
+        }
+
+        <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+      </div>
+    }
+  </div>
+</section>

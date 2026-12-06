@@ -1,0 +1,88 @@
+.section {
+  margin-bottom: 28px;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.empty-msg {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  color: #475569;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.offer-card {
+  background-color: #ffffff;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.discount-badge {
+  display: inline-block;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin: 0 auto 8px;
+}
+
+.offer-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.old-price {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.new-price {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.details-btn {
+  margin-top: auto;
+  display: inline-block;
+  text-decoration: none;
+  background-color: #0284c7;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details-btn:hover {
+  background-color: #0369a1;
+}

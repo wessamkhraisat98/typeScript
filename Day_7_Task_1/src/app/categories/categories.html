@@ -1,0 +1,55 @@
+<section class="section">
+  <h2>Browse by Category</h2>
+
+  <div class="categories-grid">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        class="category-card"
+        [ngClass]="{ 'selected-card': selectedCategory === category }"
+        (click)="selectCategory(category)"
+      >
+        <h3>{{ category | titlecase }}</h3>
+        <p>{{ getCategoryCount(category) }} Products</p>
+      </button>
+    }
+  </div>
+
+  <div class="message-box">
+    @switch (selectedCategory) {
+      @case ('laptops') {
+        <p>Explore our latest laptops for work, study, and performance.</p>
+      }
+      @case ('smartphones') {
+        <p>Explore our latest electronic smartphones and mobile devices.</p>
+      }
+      @case ('accessories') {
+        <p>Find accessories for your devices.</p>
+      }
+      @case ('gaming') {
+        <p>Discover gaming products.</p>
+      }
+      @case ('home appliances') {
+        <p>Explore home appliances.</p>
+      }
+      @default {
+        <p>Select a category to view available products.</p>
+      }
+    }
+  </div>
+
+  @if (filteredProducts.length === 0) {
+    <p class="empty-msg">No products available in this category.</p>
+  } @else {
+    <div class="products-grid">
+      @for (product of filteredProducts; track product.id) {
+        <div class="product-card">
+          <img [src]="product.image" [alt]="product.name" class="product-img" />
+          <h4>{{ product.name | titlecase }}</h4>
+          <p class="price">{{ product.price | currency: 'JOD' }}</p>
+          <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+        </div>
+      }
+    </div>
+  }
+</section>

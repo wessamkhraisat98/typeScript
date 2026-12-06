@@ -1,0 +1,36 @@
+<section class="home-page">
+  <div class="welcome-box">
+    <h2>{{ welcomeHeading | titlecase }}</h2>
+    <p>{{ description }}</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <p class="stat-num">{{ totalProducts }}</p>
+      <p class="stat-label">Total Products</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-num">{{ availableProducts }}</p>
+      <p class="stat-label">Available Products</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-num">{{ discountedProducts }}</p>
+      <p class="stat-label">Discounted Products</p>
+    </div>
+  </div>
+
+  <div class="featured-box">
+    <h3>Featured Products</h3>
+    <div class="featured-grid">
+      @for (product of products | slice: 0 : 4; track product.id) {
+        <div class="featured-card">
+          <img [src]="product.image" [alt]="product.name" class="featured-img" />
+          <h4>{{ product.name | titlecase }}</h4>
+          <p class="price">{{ product.price | currency: 'JOD' }}</p>
+          <p class="discount">Discount: {{ product.discount / 100 | percent }}</p>
+          <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
