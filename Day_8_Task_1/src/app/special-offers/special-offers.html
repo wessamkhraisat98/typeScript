@@ -1,0 +1,30 @@
+<section class="section">
+  <h2>Special Offers</h2>
+
+  @if (isLoading()) {
+    <p class="info-msg">Loading special offers...</p>
+  } @else if (offerProducts().length === 0) {
+    <p class="empty-msg">No special offers available right now.</p>
+  } @else {
+    <div class="offers-grid">
+      @for (product of offerProducts(); track product.id) {
+        <div class="offer-card">
+          <img [src]="product.thumbnail" [alt]="product.title" class="offer-img" />
+          <span class="discount-badge">
+            {{ product.discountPercentage | number: '1.0-1' }}% OFF
+          </span>
+          <h3>{{ product.title }}</h3>
+          <p class="old-price">{{ product.price | currency: 'USD' }}</p>
+          <p class="new-price">{{ getDiscountedPrice(product) | currency: 'USD' }}</p>
+
+          <div class="card-actions">
+            <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+            <button type="button" class="cart-btn" (click)="addToCart(product)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

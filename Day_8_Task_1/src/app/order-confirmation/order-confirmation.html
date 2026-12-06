@@ -1,0 +1,35 @@
+<section class="section">
+  @if (order) {
+    <div class="confirm-card">
+      <h2>Order Placed Successfully!</h2>
+      <p class="success-text">Thank you for shopping at ElectroShop. Your order has been submitted.</p>
+
+      <div class="order-info">
+        <p><strong>Order ID:</strong> #{{ order.orderId }}</p>
+        <p><strong>Customer Name:</strong> {{ order.customerName }}</p>
+        <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+      </div>
+
+      <h3>Ordered Products</h3>
+      <ul class="items-list">
+        @for (item of order.items; track item.product.id) {
+          <li>
+            <span>{{ item.product.title }} (Qty: {{ item.quantity }})</span>
+            <strong>{{ item.product.price * item.quantity | currency: 'USD' }}</strong>
+          </li>
+        }
+      </ul>
+
+      <p class="total-amount">
+        <strong>Total Amount:</strong> {{ order.totalPrice | currency: 'USD' }}
+      </p>
+
+      <a routerLink="/products" class="continue-btn">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="empty-card">
+      <p>No recent order found.</p>
+      <a routerLink="/products" class="continue-btn">Browse Products</a>
+    </div>
+  }
+</section>
