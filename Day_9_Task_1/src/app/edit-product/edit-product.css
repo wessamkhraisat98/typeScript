@@ -1,0 +1,138 @@
+.section {
+  margin-bottom: 28px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.header-row h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #64748b;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.info-msg {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.success-msg {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #047857;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.error-msg,
+.error-card {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #dc2626;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.edit-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.form-card,
+.updated-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.update-btn {
+  width: 100%;
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-btn:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.update-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.updated-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #10b981;
+}
+
+.preview-img {
+  width: 150px;
+  height: 130px;
+  object-fit: contain;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.updated-card p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #334155;
+}

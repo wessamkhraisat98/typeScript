@@ -1,0 +1,64 @@
+<section class="section">
+  <h2>Product Management</h2>
+
+  @if (successMessage()) {
+    <p class="success-msg">{{ successMessage() }}</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-msg">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="info-msg">Loading products...</p>
+  } @else {
+    <div class="table-box">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td>
+                <img [src]="product.thumbnail" [alt]="product.title" class="thumb-img" />
+              </td>
+              <td>{{ product.id }}</td>
+              <td>{{ product.title }}</td>
+              <td>{{ product.brand || '-' }}</td>
+              <td>{{ product.category | titlecase }}</td>
+              <td>{{ product.price | currency: 'USD' }}</td>
+              <td>{{ product.stock }}</td>
+              <td>
+                <div class="action-buttons">
+                  <a
+                    [routerLink]="['/product-management/edit', product.id]"
+                    class="edit-btn"
+                  >
+                    Edit Product
+                  </a>
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    (click)="deleteProduct(product)"
+                  >
+                    Delete Product
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

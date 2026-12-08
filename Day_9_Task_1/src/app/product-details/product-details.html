@@ -1,0 +1,87 @@
+<section class="section">
+  <h2>Product Details</h2>
+
+  @if (isLoading()) {
+    <p class="info-msg">Loading product details...</p>
+  } @else if (product() && !notFound()) {
+    @let item = product()!;
+    <div class="details-card">
+      <img
+        [src]="item.images && item.images.length > 0 ? item.images[0] : item.thumbnail"
+        [alt]="item.title"
+        class="details-img"
+      />
+      <div class="details-text">
+        <h3>{{ item.title }}</h3>
+        <p class="desc">{{ item.description }}</p>
+
+        @if (item.brand) {
+          <p><strong>Brand:</strong> {{ item.brand }}</p>
+        }
+        <p><strong>Category:</strong> {{ item.category | titlecase }}</p>
+        <p><strong>Rating:</strong> {{ item.rating }} / 5</p>
+
+        <p><strong>Original Price:</strong> {{ item.price | currency: 'USD' }}</p>
+        @if (item.discountPercentage > 0) {
+          <p class="discount">
+            <strong>Discount:</strong> {{ item.discountPercentage | number: '1.0-1' }}%
+          </p>
+          <p class="final-price">
+            <strong>Discounted Price:</strong>
+            {{ getDiscountedPrice(item) | currency: 'USD' }}
+          </p>
+        }
+
+        @if (item.stock !== undefined) {
+          <p><strong>Available Stock:</strong> {{ item.stock }}</p>
+        }
+
+        @if (
+          item.sku ||
+          item.weight ||
+          item.dimensions ||
+          item.warrantyInformation ||
+          item.shippingInformation
+        ) {
+          <div class="specs-box">
+            <h4>Technical Specifications</h4>
+            <ul>
+              @if (item.sku) {
+                <li><strong>SKU:</strong> {{ item.sku }}</li>
+              }
+              @if (item.weight) {
+                <li><strong>Weight:</strong> {{ item.weight }} kg</li>
+              }
+              @if (item.dimensions) {
+                <li>
+                  <strong>Dimensions:</strong>
+                  {{ item.dimensions.width }} x {{ item.dimensions.height }} x
+                  {{ item.dimensions.depth }} cm
+                </li>
+              }
+              @if (item.warrantyInformation) {
+                <li><strong>Warranty:</strong> {{ item.warrantyInformation }}</li>
+              }
+              @if (item.shippingInformation) {
+                <li><strong>Shipping:</strong> {{ item.shippingInformation }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div class="actions">
+          <button type="button" class="cart-btn" (click)="addToCart(item)">
+            Add to Cart
+          </button>
+          <a routerLink="/products" class="back-btn">Back to Products</a>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found-card">
+      <h3>Product Not Found</h3>
+      <p>The product with ID {{ productId }} could not be found.</p>
+      <a routerLink="/products" class="back-btn">Back to Products</a>
+    </div>
+  }
+</section>

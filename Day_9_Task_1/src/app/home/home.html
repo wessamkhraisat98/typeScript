@@ -1,0 +1,42 @@
+<section class="home-page">
+  <div class="welcome-box">
+    <h2>{{ welcomeHeading | titlecase }}</h2>
+    <p>{{ description }}</p>
+  </div>
+
+  @if (isLoading()) {
+    <p class="loading-text">Loading electronics...</p>
+  } @else {
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-num">{{ totalProducts() }}</p>
+        <p class="stat-label">Total Electronics</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-num">{{ availableProducts() }}</p>
+        <p class="stat-label">In Stock</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-num">{{ discountedProducts() }}</p>
+        <p class="stat-label">Special Offers</p>
+      </div>
+    </div>
+
+    <div class="featured-box">
+      <h3>Featured Electronics</h3>
+      <div class="featured-grid">
+        @for (product of products() | slice: 0 : 4; track product.id) {
+          <div class="featured-card">
+            <img [src]="product.thumbnail" [alt]="product.title" class="featured-img" />
+            <h4>{{ product.title }}</h4>
+            <p class="price">{{ product.price | currency: 'USD' }}</p>
+            @if (product.discountPercentage > 0) {
+              <p class="discount">Discount: {{ product.discountPercentage | number: '1.0-1' }}%</p>
+            }
+            <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>
